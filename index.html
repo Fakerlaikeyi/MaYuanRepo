@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>马原刷题 · 轻量版</title>
+  <meta name="description" content="马克思主义基本原理刷题：2198 道题，支持来源与题型筛选、键盘作答、错题本。纯静态、离线可用。">
+  <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">马</div>
+        <div class="brand-text">
+          <h1>马原刷题</h1>
+          <p>马克思主义基本原理 · 轻量版</p>
+        </div>
+      </div>
+      <div class="session" aria-live="polite">
+        <span>本次已答 <b id="sessionAnswered">0</b></span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>正确 <b id="sessionCorrect">0</b></span>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="题库筛选">
+      <label class="field">
+        <span class="field-label">来源</span>
+        <select id="sourceFilter">
+          <option value="all">全部来源</option>
+          <option value="main">主库</option>
+          <optgroup label="机库">
+            <option value="exam">机库 · 全部</option>
+            <option value="exam-bank">机库 · 考核题库</option>
+            <option value="exam-real">机库 · 历年真题</option>
+            <option value="exam-scan">机库 · 扫描版</option>
+            <option value="exam-shared">机库 · 共享题</option>
+          </optgroup>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">题型</span>
+        <select id="typeFilter">
+          <option value="all">全部题型</option>
+          <option value="single">单选题</option>
+          <option value="multi">多选题</option>
+          <option value="judge">判断题</option>
+        </select>
+      </label>
+      <button id="wrongFilter" class="wrong-filter" type="button" aria-pressed="false">
+        <span class="star" aria-hidden="true">★</span>
+        <span>仅看错题本</span>
+        <span id="wrongCount" class="count">0</span>
+      </button>
+    </section>
+
+    <main id="stage" tabindex="-1">
+      <article id="quizCard" class="card" aria-labelledby="stem">
+        <div class="card-top">
+          <div class="tags">
+            <span id="srcTag" class="tag src-tag"></span>
+            <span id="typeTag" class="tag"></span>
+          </div>
+          <div id="chapterLabel" class="chapter"></div>
+        </div>
+
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+        <p id="stem" class="stem"></p>
+        <div id="options" class="options" role="group" aria-label="选项"></div>
+
+        <div class="actions">
+          <button id="starBtn" class="star-btn" type="button" aria-pressed="false">
+            <span class="star" aria-hidden="true">☆</span>
+            <span id="starLabel">加入错题本</span>
+            <kbd>M</kbd>
+          </button>
+          <button id="submitBtn" class="primary" type="button">提交答案</button>
+        </div>
+
+        <div id="feedback" class="feedback" hidden aria-live="polite">
+          <div id="verdict" class="verdict"></div>
+          <p id="answerLine" class="answer-line"></p>
+          <div class="block">
+            <h2>解析</h2>
+            <p id="explanation" class="explanation"></p>
+          </div>
+          <div id="quoteBlock" class="quote-block block" hidden>
+            <h2>教材原文 <span id="pageLabel" class="page"></span></h2>
+            <p id="quote" class="quote"></p>
+          </div>
+        </div>
+      </article>
+
+      <div id="empty" class="empty" hidden>
+        <div class="empty-star" aria-hidden="true">☆</div>
+        <h2 id="emptyTitle">错题本还是空的</h2>
+        <p id="emptyText"></p>
+        <button id="emptyAction" class="primary" type="button">退出错题本</button>
+      </div>
+
+      <nav id="pager" class="pager" aria-label="翻题">
+        <button id="prevBtn" type="button">← 上一题</button>
+        <div class="pager-center">
+          <span id="position" class="position">第 0 / 0 题</span>
+          <span class="pager-hint">A–F / 1–6 选择 · Enter 提交</span>
+        </div>
+        <button id="nextBtn" type="button">下一题 →</button>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <p class="shortcuts">
+        <span><kbd>A</kbd>–<kbd>F</kbd> 或 <kbd>1</kbd>–<kbd>6</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 提交 / 下一题</span>
+        <span><kbd>←</kbd><kbd>→</kbd> 翻题</span>
+        <span><kbd>M</kbd> 错题本</span>
+      </p>
+      <p class="note">
+        主库 1478 题 · 机库 720 题，均含解析。题库来自个人整理，仅供学习复习。
+        错题本保存在本机浏览器中。
+      </p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/questions.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
